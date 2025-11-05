@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demonstração XSS - Segurança em Aplicações</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <div class="warning-badge">⚠️ AMBIENTE DE DEMONSTRAÇÃO</div>
+            <h1>Demonstração de Ataques XSS</h1>
+            <p class="subtitle">Cross-Site Scripting: Vulnerabilidades e Defesas</p>
+        </header>
+
+        <div class="cards-container">
+            <div class="card vulnerable">
+                <div class="card-icon">🔓</div>
+                <h2>Aplicação Vulnerável</h2>
+                <p>Demonstração de uma aplicação <strong>SEM proteção</strong> contra ataques XSS. Aqui você verá como scripts maliciosos podem ser injetados.</p>
+                <ul class="features">
+                    <li>❌ Sem sanitização de entrada</li>
+                    <li>❌ innerHTML com dados não confiáveis</li>
+                    <li>❌ Vulnerável a XSS Refletido e Armazenado</li>
+                </ul>
+                <a href="vulneravel.html" class="btn btn-danger">Acessar Versão Vulnerável</a>
+            </div>
+
+            <div class="card protected">
+                <div class="card-icon">🔒</div>
+                <h2>Aplicação Protegida</h2>
+                <p>Demonstração da <strong>MESMA aplicação COM proteções</strong> implementadas. Veja como as defesas bloqueiam ataques XSS.</p>
+                <ul class="features">
+                    <li>✅ Sanitização adequada de entrada</li>
+                    <li>✅ Uso de textContent em vez de innerHTML</li>
+                    <li>✅ Validação e escape de dados</li>
+                </ul>
+                <a href="protegido.html" class="btn btn-success">Acessar Versão Protegida</a>
+            </div>
+        </div>
+
+        <section class="info-section">
+            <h2>🎯 Exemplos de Payloads XSS para Testar</h2>
+            <div class="payloads">
+                <div class="payload-item">
+                    <code>&lt;script&gt;alert('XSS Básico')&lt;/script&gt;</code>
+                    <span class="payload-desc">XSS básico com alert</span>
+                </div>
+                <div class="payload-item">
+                    <code>&lt;img src=x onerror="alert('XSS via imagem')"&gt;</code>
+                    <span class="payload-desc">XSS via atributo onerror</span>
+                </div>
+                <div class="payload-item">
+                    <code>&lt;svg onload="alert('XSS via SVG')"&gt;</code>
+                    <span class="payload-desc">XSS usando SVG</span>
+                </div>
+                <div class="payload-item">
+                    <code>&lt;iframe src="javascript:alert('XSS')"&gt;</code>
+                    <span class="payload-desc">XSS via iframe</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <h2>📚 Sobre XSS (Cross-Site Scripting)</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>O que é XSS?</h3>
+                    <p>XSS é uma vulnerabilidade que permite aos atacantes injetar scripts maliciosos em páginas web visualizadas por outros usuários.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Tipos de XSS</h3>
+                    <p><strong>Refletido:</strong> Script executado imediatamente<br>
+                    <strong>Armazenado:</strong> Script salvo no servidor<br>
+                    <strong>DOM-based:</strong> Exploração do DOM</p>
+                </div>
+                <div class="info-card">
+                    <h3>Impactos</h3>
+                    <p>Roubo de cookies, sequestro de sessão, redirecionamento malicioso, desfiguração de sites, roubo de credenciais.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Desenvolvido para fins educacionais - Aula de Segurança em Aplicações</p>
+            <p class="warning">⚠️ Nunca utilize técnicas de XSS em ambientes de produção ou sem autorização!</p>
+        </footer>
+    </div>
+</body>
+</html>
